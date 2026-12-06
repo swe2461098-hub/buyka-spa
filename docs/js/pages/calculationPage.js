@@ -4,6 +4,9 @@ import { getMembers } from "../services/memberService.js";
 import { indexByCode, findRelation } from "../fn/family.js";
 import { escapeHtml } from "../fn/format.js";
 import { renderTreePerson, openMemberModal } from "../components/memberCard.js";
+import { getKinshipTerms } from "../services/kinshipService.js";
+import { renderCalculationInfo } from "../components/calculationInfo.js";
+import { renderCalculationTable } from "../components/calculationTable.js";
 
 /* Ургийн модны эхлэл: эцэг эх нь бүртгэлгүй, ханийнх нь эцэг эх ч бүртгэлгүй (гаднаас бэр/хүргэн
    орж ирээгүй) гишүүд. Хосоос нэгийг нь (эрэгтэйг) авна. */
@@ -78,6 +81,17 @@ function highlight(codes) {
   });
 }
 
+// "Би" сонголт солигдох бүрд тухайн хүний бүх хамаатны хүснэгтийг дахин зурна.
+function bindRelativesTable(members, terms) {
+  const select = document.getElementById("relA");
+  const root = document.getElementById("relTable");
+  if (!select || !root) return;
+
+  const draw = () => (root.innerHTML = renderCalculationTable(select.value, members, terms));
+  select.addEventListener("change", draw);
+  draw();
+}
+
 function bindTreeEvents(members, byCode) {
   document.querySelectorAll(".app-tree-person").forEach((el) =>
     el.addEventListener("click", () => openMemberModal(el.dataset.code, byCode)),
@@ -108,7 +122,7 @@ export async function renderCalculationPage() {
   app.innerHTML = renderPageLayout({ content: renderNotification("Ургийн мод зурж байна...", "info") });
 
   try {
-    const members = await getMembers();
+    const [members, terms] = await Promise.all([getMembers(), getKinshipTerms()]);
     const byCode = indexByCode(members);
     const roots = findRoots(members, byCode);
 
@@ -116,6 +130,7 @@ export async function renderCalculationPage() {
       id: "calculation",
       title: "Ургийн мод",
       content: `
+        ${renderCalculationInfo(terms)}
         <p class="mb-4">Өвөг дээдсээс (зүүн) үр удам (баруун) хүртэл үеэр нь харуулав. Хүн дээр дарж дэлгэрэнгүйг үзнэ.
           <span class="tag app-legend is-male">эрэгтэй</span>
           <span class="tag app-legend is-female">эмэгтэй</span>
@@ -128,10 +143,15 @@ export async function renderCalculationPage() {
         <h2 class="subtitle app-subtitle mt-6">Хамаатны холбоо тооцоолох</h2>
         <p class="mb-4">Хоёр гишүүн сонгоход нийтлэг өвгийг олж, хэн нь хэн болохыг (ах, авга, нагац, үеэл, ач, зээ...) тооцоолно.</p>
         ${renderCalculator(members)}
+
+        <h2 class="subtitle app-subtitle mt-6">Миний бүх хамаатан</h2>
+        <p class="mb-4">Дээрх «Би» талбарт сонгосон хүнээс харахад ургийн бусад гишүүн хэн нь болохыг нэг дор харуулна.</p>
+        <div id="relTable"></div>
       `,
     });
 
     bindTreeEvents(members, byCode);
+    bindRelativesTable(members, terms);
   } catch (error) {
     console.error(error);
     app.innerHTML = renderPageLayout({ content: renderNotification("Ургийн мод ачаалахад алдаа гарлаа.", "danger") });

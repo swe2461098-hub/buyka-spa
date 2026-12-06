@@ -1,0 +1,60 @@
+{
+  "mn": [
+    {
+      "id": "what",
+      "title": "Ургийн бичиг гэж юу вэ?",
+      "icon": "fa-book-open",
+      "paragraphs": [
+        "Ургийн бичиг (удмын бичиг) нь нэг өвгөөс салбарласан үр удмын нэр, он жил, төрсөн газар, гэр бүлийн холбоог үеэр нь тэмдэглэсэн баримт юм.",
+        "Монголчууд эрт дээр үеэс «долоон үеэ мэд» гэж сургадаг. Өөрийн угсаа гарвалыг мэдэх нь цусан төрлийн гэрлэлтээс сэргийлж, гэр бүлийн уламжлалыг хадгалах үндэс болдог."
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Түүхэн уламжлал",
+      "icon": "fa-landmark",
+      "paragraphs": [
+        "XVII–XIX зуунд ноёд, тайж нар өөрсдийн угийн бичгийг хөтөлж, хошуу тамгын газарт хадгалуулдаг байжээ. Энгийн ардууд ихэвчлэн аман хэлбэрээр уламжилсан.",
+        "XX зуунд овог хэрэглэх ёс тасарсан ч 2000 оноос иргэд овгоо сэргээн бүртгүүлж, ургийн бичгээ дахин хөтлөх сонирхол нэмэгдсэн."
+      ]
+    },
+    {
+      "id": "how",
+      "title": "Энэ системийг хэрхэн ашиглах вэ?",
+      "icon": "fa-circle-question",
+      "paragraphs": [
+        "Газрын зураг дээрх аймгийн цэг дээр дарж тухайн нутагт төрсөн гишүүдийг харна. «Хайлтад харах» товч нь тэднийг хайлтын хуудсанд сонгосон байдлаар нээнэ.",
+        "«Ургийн мод» хуудаснаас хоёр гишүүний хамаатны холбоог, «Ургийн гишүүд» хуудаснаас гишүүн бүрийн хувийн хуудсыг үзэж, хэвлэж болно."
+      ]
+    }
+  ],
+  "en": [
+    {
+      "id": "what",
+      "title": "What is a family record?",
+      "icon": "fa-book-open",
+      "paragraphs": [
+        "A Mongolian family record (urgiin bichig) lists the descendants of one ancestor by generation: names, years, birthplaces and family links.",
+        "Mongolians traditionally say «know your seven generations». Knowing your lineage prevents marriage between close relatives and keeps family traditions alive."
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Historical tradition",
+      "icon": "fa-landmark",
+      "paragraphs": [
+        "In the 17th–19th centuries nobles kept written family records in the banner offices, while common herders passed their lineage down orally.",
+        "Clan names fell out of use in the 20th century, but since 2000 citizens have registered their clan names again and interest in family records has grown."
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How to use this system",
+      "icon": "fa-circle-question",
+      "paragraphs": [
+        "Click a province on the map to see members born there. The «Show in search» button opens them pre-selected on the search page.",
+        "Use the «Family Tree» page to calculate kinship between two members and the «Family Members» page to view and print each member's record."
+      ]
+    }
+  ]
+}

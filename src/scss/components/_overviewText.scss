@@ -1,0 +1,48 @@
+// Нүүр хуудасны тайлбар текст (tabs)
+.app-overview-box {
+  height: 100%;
+  background: var(--bulma-scheme-main, #fff);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.app-overview-tabs {
+  margin-bottom: 1rem;
+
+  a {
+    font-weight: 600;
+  }
+
+  li.is-active a {
+    color: $primaryColorDark;
+  }
+}
+
+.app-overview-text {
+  animation: app-fade-in 0.25s ease;
+
+  .title {
+    color: $primaryColorDark;
+  }
+
+  p {
+    line-height: 1.75;
+    text-align: justify;
+
+    & + p {
+      margin-top: 0.85rem;
+    }
+  }
+}
+
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

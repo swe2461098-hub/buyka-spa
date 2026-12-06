@@ -1,0 +1,109 @@
+// Нүүр хуудасны Монгол Улсын газрын зураг
+.app-map-box {
+  height: 100%;
+}
+
+.app-map-hint {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  margin-top: -1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.app-map {
+  background: linear-gradient(180deg, #f3faf6, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.5rem;
+  min-height: 200px;
+}
+
+.app-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.app-map-land {
+  fill: rgba($primaryColor, 0.12);
+  stroke: $primaryColorDark;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.app-map-point {
+  cursor: pointer;
+  outline: none;
+
+  circle {
+    fill: #c9d3cd;
+    stroke: #fff;
+    stroke-width: 2;
+    transition: transform 0.15s ease, fill 0.15s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .app-map-label {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--text-soft);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .app-map-count {
+    font-size: 15px;
+    font-weight: 800;
+    fill: #fff;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  &.has-members {
+    circle {
+      fill: $secondaryColor;
+    }
+    .app-map-label {
+      fill: var(--text-main);
+      font-size: 17px;
+    }
+  }
+
+  &:hover circle,
+  &:focus-visible circle {
+    fill: $primaryColorDark;
+    transform: scale(1.2);
+  }
+}
+
+.app-map-legend {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.app-map-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #c9d3cd;
+  vertical-align: -1px;
+
+  &.has-members {
+    background: $secondaryColor;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .app-map-point .app-map-label {
+    display: none;
+  }
+  .app-map-point.has-members .app-map-label {
+    display: inline;
+    font-size: 22px;
+  }
+}

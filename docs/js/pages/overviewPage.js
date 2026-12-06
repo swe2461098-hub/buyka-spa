@@ -4,6 +4,9 @@ import { renderNotification } from "../layouts/notificationLayout.js";
 import { getMembers } from "../services/memberService.js";
 import { getStats, countByGeneration, paternalLine, indexByCode } from "../fn/family.js";
 import { escapeHtml } from "../fn/format.js";
+import { renderSplitPageLayout } from "../layouts/splitPageLayout.js";
+import { renderMap, mountMap } from "../components/map.js";
+import { mountOverviewText } from "../components/overviewText.js";
 
 const features = [
   { href: "#/search", icon: "fa-search", color: "primary", title: "Хайлт", text: "Нэр, үе, овгоор нь ургийн гишүүдийг хайж, хүснэгтээр харна." },
@@ -96,6 +99,12 @@ export async function renderOverviewPage() {
             </div>
           </div>
 
+          ${renderSplitPageLayout({
+            left: renderMap(),
+            right: `<div id="overviewText" class="app-overview-box"></div>`,
+            className: "mb-5",
+          })}
+
           <h2 class="subtitle app-subtitle">Юу хийж болох вэ?</h2>
           <div class="columns is-multiline">
             ${features
@@ -113,6 +122,9 @@ export async function renderOverviewPage() {
           </div>
         `,
       });
+
+    // Газрын зураг, тайлбар текстийг HTML зурагдсаны дараа ачаална.
+    await Promise.all([mountMap(members), mountOverviewText()]);
   } catch (error) {
     console.error(error);
     app.innerHTML = hero + renderPageLayout({ content: renderNotification("Өгөгдөл ачаалахад алдаа гарлаа.", "danger") });

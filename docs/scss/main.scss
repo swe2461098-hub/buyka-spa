@@ -29,6 +29,10 @@ $secondaryColorDark: color.scale($secondaryColor, $lightness: -15%);
 @import "./components/sidebarMenuList";
 @import "./layouts/pageTableContentsLayout";
 @import "./layouts/familyPages";
+@import "./components/map";
+@import "./components/overviewText";
+@import "./components/recordModal";
+@import "./components/footer";
 
 // Mobile (<=768px) → Sidebar = slide menu
 // Tablet (<=1023px) → зөвхөн хэмжээ багасгана

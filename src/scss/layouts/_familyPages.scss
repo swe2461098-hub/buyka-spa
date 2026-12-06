@@ -430,3 +430,57 @@ $femaleColor: #d9577f;
   color: $primaryColor;
   font-weight: 700;
 }
+
+// ---------- Ургийн мод: тайлбар ба хамаатны хүснэгт ----------
+.app-calc-info {
+  background: #f5f8ff;
+  border: 1px solid #dbe4ff;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .content {
+    margin-top: 0.75rem;
+    font-size: 0.92rem;
+  }
+}
+
+.app-calc-info-group {
+  font-weight: 700;
+  color: $primaryColorDark;
+  margin-bottom: 0.3rem !important;
+}
+
+.app-calc-table {
+  tfoot th {
+    background: #f7f7fa;
+  }
+}
+
+.app-dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+
+  &.is-male {
+    background: $maleColor;
+  }
+  &.is-female {
+    background: $femaleColor;
+  }
+}
+
+// ---------- Ургийн гишүүд: grid layout ----------
+.app-grid-intro p {
+  line-height: 1.7;
+}

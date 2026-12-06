@@ -1,6 +1,7 @@
 import { escapeHtml, safeValue } from "../fn/format.js";
 import { getAge, isAlive, isMale, lifeSpan } from "../fn/family.js";
 import { openModal, getModalBody } from "../layouts/modalLayout.js";
+import { openRecordModal } from "./recordModal.js";
 
 const initials = (m) => escapeHtml((m.given_name || m.full_name || "?").charAt(0));
 
@@ -58,6 +59,11 @@ export function renderMemberDetail(m, byCode) {
       </tbody>
     </table>
     ${m.note ? `<blockquote class="app-note">${escapeHtml(m.note)}</blockquote>` : ""}
+    <div class="buttons is-right mt-4">
+      <button class="button is-primary is-light" type="button" id="openRecord">
+        <span class="icon"><i class="fas fa-file-lines"></i></span><span>Ургийн бичгийн хуудас (хэвлэх / PDF)</span>
+      </button>
+    </div>
   `;
 }
 
@@ -66,6 +72,12 @@ export function openMemberModal(code, byCode) {
   const m = byCode.get(code);
   if (!m) return;
   openModal(renderMemberDetail(m, byCode));
+
+  // Хэвлэх хуудас руу шилжиж, "Буцах" дарвал энэ цонх руугаа эргэж ирнэ.
+  getModalBody()
+    .querySelector("#openRecord")
+    ?.addEventListener("click", () => openRecordModal(m, byCode, () => openMemberModal(code, byCode)));
+
   getModalBody()
     .querySelectorAll(".app-member-link")
     .forEach((a) =>

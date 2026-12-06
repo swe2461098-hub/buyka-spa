@@ -1,5 +1,13 @@
 import { getMembers } from "../services/memberService.js";
-import { buildGenerationGroups, buildClanGroups, bindSearchEvents, renderDefaultTables, initMemberData } from "../fn/memberSearchEvents.js";
+import {
+  buildGenerationGroups,
+  buildClanGroups,
+  bindSearchEvents,
+  renderDefaultTables,
+  initMemberData,
+  applyPendingSelectedMembersFromOverview,
+} from "../fn/memberSearchEvents.js";
+import { PENDING_KEY } from "../components/infoModal.js";
 import { renderSidebarPageLayout } from "../layouts/sidebarPageLayout.js";
 import { renderPageLayout } from "../layouts/pageLayout.js";
 import { renderNotification } from "../layouts/notificationLayout.js";
@@ -32,6 +40,7 @@ export async function renderSearchPage() {
     bindSidebar();
     bindMenuListToggle();
     bindSearchEvents();
+    applyPendingSelectedMembersFromOverview(PENDING_KEY); // Газрын зургаас сонгосон гишүүд
   } catch (error) {
     app.innerHTML = renderPageLayout({
       content: renderNotification("Ургийн гишүүдийн өгөгдөл ачаалахад алдаа гарлаа.", "danger"),

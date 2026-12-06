@@ -1,4 +1,5 @@
 import { renderPageLayout } from "../layouts/pageLayout.js";
+import { renderGridPageLayout, renderGrid as renderCardGrid } from "../layouts/gridPageLayout.js";
 import { renderNotification } from "../layouts/notificationLayout.js";
 import { getMembers } from "../services/memberService.js";
 import { indexByCode, isAlive } from "../fn/family.js";
@@ -49,7 +50,7 @@ function renderGrid(members) {
   const list = applyFilters(members);
   document.getElementById("memberCount").textContent = `${list.length} гишүүн`;
   document.getElementById("memberGrid").innerHTML = list.length
-    ? `<div class="columns is-multiline">${list.map(renderMemberCard).join("")}</div>`
+    ? renderCardGrid(list, renderMemberCard)
     : renderNotification("Шүүлтүүрт тохирох гишүүн алга.");
 }
 
@@ -62,15 +63,14 @@ export async function renderBooksPage() {
     const byCode = indexByCode(members);
     Object.assign(filters, { gender: "all", generation: "all", status: "all", sort: "generation" });
 
-    app.innerHTML = renderPageLayout({
+    app.innerHTML = renderGridPageLayout({
       id: "books",
       title: "Ургийн гишүүд",
-      content: `
-        <p class="mb-4">Ургийн бичигт бүртгэлтэй гишүүн бүрийн хувийн хуудас. Карт дээр дарж намтар, гэр бүлийг үзнэ.
-          <span class="tag is-primary is-light" id="memberCount"></span></p>
-        ${renderFilterBar(members)}
-        <div id="memberGrid"></div>
-      `,
+      intro: `<p class="mb-4">Ургийн бичигт бүртгэлтэй гишүүн бүрийн хувийн хуудас. Карт дээр дарж намтар, гэр бүлийг үзэж,
+          ургийн бичгийн хуудсыг хэвлэх эсвэл PDF болгож хадгална.
+          <span class="tag is-primary is-light" id="memberCount"></span></p>`,
+      toolbar: renderFilterBar(members),
+      gridId: "memberGrid",
     });
 
     document.querySelectorAll("[data-filter]").forEach((sel) =>

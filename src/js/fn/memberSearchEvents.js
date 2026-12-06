@@ -145,6 +145,31 @@ function setResultHtml(html) {
   if (el) el.innerHTML = html;
 }
 
+/* Нүүр хуудасны газрын зургаас "Хайлтад харах" дарж ирсэн бол
+   sessionStorage-д хадгалсан гишүүдийн checkbox-ыг чагталж, үр дүнг шууд харуулна. */
+export function applyPendingSelectedMembersFromOverview(storageKey) {
+  const raw = sessionStorage.getItem(storageKey);
+  if (!raw) return;
+  sessionStorage.removeItem(storageKey); // Нэг л удаа хэрэглэнэ.
+
+  let codes = [];
+  try {
+    codes = JSON.parse(raw);
+  } catch {
+    return;
+  }
+
+  document.querySelectorAll('input[name="membercode"]').forEach((input) => {
+    if (!codes.includes(input.value)) return;
+    input.checked = true;
+    const sublist = input.closest(".app-sublist");
+    sublist?.classList.remove("is-hidden"); // Бүлгийг нь дэлгэнэ.
+    sublist?.parentElement?.classList.add("is-active");
+  });
+
+  renderCurrentResults();
+}
+
 export function renderDefaultTables(data) {
   return renderMemberTables(data.slice(0, DEFAULT_ITEM_COUNT), DEFAULT_TYPES, data);
 }

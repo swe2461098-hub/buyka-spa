@@ -1,0 +1,97 @@
+// Ургийн бичгийн хуудас (хэвлэх / PDF)
+.app-record {
+  border: 2px solid $primaryColorDark;
+  border-radius: 6px;
+  padding: 1.5rem;
+  color: #23262f; // Цаас шиг харагдах тул харанхуй горимд ч хар бичигтэй байна.
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)),
+    repeating-linear-gradient(45deg, rgba($primaryColor, 0.08) 0 2px, transparent 2px 12px);
+}
+
+.app-record-head {
+  text-align: center;
+  border-bottom: 1px dashed $primaryColorDark;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.app-record-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: $primaryColorDark;
+}
+
+.app-record-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0.25rem 0;
+}
+
+.app-record-table {
+  background: transparent;
+
+  td,
+  th {
+    color: #23262f;
+    background: transparent;
+    border-color: #e2e8e4;
+  }
+
+  th {
+    width: 35%;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+}
+
+.app-record-label {
+  font-weight: 700;
+  color: $primaryColorDark;
+  margin-top: 0.75rem;
+}
+
+.app-record-line {
+  font-weight: 600;
+}
+
+.app-record-foot {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px dashed $primaryColorDark;
+  margin-top: 1.25rem;
+  padding-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+// Хэвлэх үед зөвхөн ургийн бичгийн хуудас гарна.
+@media print {
+  body > *:not(#appModal) {
+    display: none !important;
+  }
+
+  #appModal {
+    position: static;
+    display: block;
+
+    .modal-background,
+    .modal-close,
+    .app-no-print {
+      display: none !important;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-height: none;
+      overflow: visible;
+      margin: 0;
+    }
+
+    .box {
+      box-shadow: none;
+      padding: 0;
+    }
+  }
+}
