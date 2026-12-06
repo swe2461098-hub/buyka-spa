@@ -22898,6 +22898,7 @@ has-background-danger.is-hoverable:active {
   padding: 0.6rem 1rem;
   border-radius: 12px;
   background: var(--active-bg);
+  color: var(--text-main);
   position: relative;
 }
 .app-lineage li:not(:last-child)::after {
@@ -23208,7 +23209,8 @@ has-background-danger.is-hoverable:active {
 }
 
 .app-calc-table tfoot th {
-  background: #f7f7fa;
+  background: var(--hover-bg);
+  color: var(--text-main);
 }
 
 .app-dot {
