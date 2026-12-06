@@ -486,3 +486,8 @@ $femaleColor: #d9577f;
 .app-grid-intro p {
   line-height: 1.7;
 }
+
+// Bulma-ийн <strong> харанхуй горимд цагаан болдог тул цайвар дэвсгэр дээр өнгийг нь өвлүүлнэ.
+.app-lineage strong {
+  color: inherit;
+}

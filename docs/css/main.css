@@ -23231,6 +23231,10 @@ has-background-danger.is-hoverable:active {
   line-height: 1.7;
 }
 
+.app-lineage strong {
+  color: inherit;
+}
+
 .app-map-box {
   height: 100%;
 }
